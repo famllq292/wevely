@@ -17,15 +17,7 @@ jobs:
       - name: Build
         run: |
           if [ -f pubspec.yaml ]; then APP=.; else mkdir -p app && unzip -q -o Wavely.zip -d app && APP=app; fi
-          flutter create --org com.wavely --project-name wavely --platforms=android /tmp/gen
-          rm -rf "$APP/android"
-          cp -r /tmp/gen/android "$APP/android"
-          cp -r "$APP/android_overrides/." "$APP/android/"
-          cd "$APP"
-          flutter pub get
-          flutter build apk --release
-          mkdir -p /tmp/out
-          cp build/app/outputs/flutter-apk/app-release.apk /tmp/out/Wavely.apk
+          bash "$APP/ci.sh" "$APP"
       - uses: actions/upload-artifact@v4
         with:
           name: Wavely-apk
